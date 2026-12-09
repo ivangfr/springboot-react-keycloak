@@ -1,6 +1,9 @@
 # springboot-react-keycloak
 
-The goal of this project is to secure `movies-app` using [`Keycloak`](https://www.keycloak.org/)(with PKCE). `movies-app` consists of two applications: one is a [Spring Boot](https://docs.spring.io/spring-boot/index.html) Rest API called `movies-api` and another is a [React](https://react.dev/) application called `movies-ui`.
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Buy Me A Coffee](https://img.shields.io/badge/Buy%20Me%20A%20Coffee-ivan.franchin-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/ivan.franchin)
+
+The goal of this project is to secure `movies-app` using [`Keycloak`](https://www.keycloak.org/) (with PKCE). `movies-app` consists of two applications: one is a [Spring Boot](https://docs.spring.io/spring-boot/index.html) Rest API called `movies-api` and another is a [React](https://react.dev/) application called `movies-ui`.
 
 ## Proof-of-Concepts & Articles
 
@@ -18,19 +21,19 @@ On [ivangfr.github.io](https://ivangfr.github.io), I have compiled my Proof-of-C
 - \[**Medium**\] [**Integrating Google as a Social Identity Provider in Keycloak**](https://medium.com/@ivangfr/integrating-google-as-a-social-identity-provider-in-keycloak-c905577ec499)
 - \[**Medium**\] [**Building a Single Spring Boot App with Keycloak or Okta as IdP: Introduction**](https://medium.com/@ivangfr/building-a-single-spring-boot-app-with-keycloak-or-okta-as-idp-introduction-2814a4829aed)
 
-## Project diagram
+## Project Overview
 
-![project-diagram](documentation/project-diagram.jpeg)
+![project-overview](documentation/project-overview.png)
 
 ## Applications
 
 - ### movies-api
 
-  `Spring Boot` Web Java backend application that exposes a REST API to manage **movies**. Its secured endpoints can just be accessed if an access token (JWT) issued by `Keycloak` is provided.
+  `Spring Boot` Web Java backend application that exposes a REST API to manage **movies**. Its secured endpoints can only be accessed if an access token (JWT) issued by `Keycloak` is provided.
   
   `movies-api` stores its data in a [`Mongo`](https://www.mongodb.com/) database.
 
-  `movie-api` has the following endpoints:
+  `movies-api` has the following endpoints:
 
   | Endpoint                                                          | Secured | Roles                            |
   |-------------------------------------------------------------------|---------|----------------------------------|
@@ -44,13 +47,13 @@ On [ivangfr.github.io](https://ivangfr.github.io), I have compiled my Proof-of-C
 
 - ### movies-ui
 
-  `React` frontend application where `users` can see and comment movies and `admins` can manage movies. To access the application, `user` / `admin` must login using his/her username and password. Those credentials are managed by `Keycloak`. All the requests from `movies-ui` to secured endpoints in `movies-api` include an access token (JWT) that is generated when `user` / `admin` logs in.
+  `React` frontend application where `users` can see and comment movies and `admins` can manage movies. To access the application, `user` / `admin` must log in using his/her username and password. Those credentials are managed by `Keycloak`. All the requests from `movies-ui` to secured endpoints in `movies-api` include an access token (JWT) that is generated when `user` / `admin` logs in.
   
   `movies-ui` uses [`Semantic UI React`](https://react.semantic-ui.com/) as CSS-styled framework.
 
 ## Prerequisites
 
-- [`Java 25`](https://www.oracle.com/java/technologies/downloads/#java25) or higher;
+- [`Java 25`](https://www.oracle.com/java/technologies/downloads/#java25) or higher.
 - [`npm`](https://docs.npmjs.com/downloading-and-installing-node-js-and-npm)
 - A containerization tool (e.g., [`Docker`](https://www.docker.com), [`Podman`](https://podman.io), etc.)
 - [`jq`](https://jqlang.github.io/jq/)
@@ -65,7 +68,7 @@ On [ivangfr.github.io](https://ivangfr.github.io), I have compiled my Proof-of-C
 
 ## PKCE
 
-As `Keycloak` supports [`PKCE`](https://datatracker.ietf.org/doc/html/rfc7636) (`Proof Key for Code Exchange`) since version `7.0.0`, we are using it in this project. 
+As `Keycloak` has supported [`PKCE`](https://datatracker.ietf.org/doc/html/rfc7636) (`Proof Key for Code Exchange`) since version `7.0.0`, we use it in this project. 
 
 ## Start Environment
 
@@ -82,37 +85,37 @@ In a terminal and inside the `springboot-react-keycloak` root folder run:
 ```
 
 This script will:
-- create `company-services` realm;
-- disable the required action `Verify Profile`;
-- create `movies-app` client;
-- create the client role `MOVIES_USER` for the `movies-app` client;
-- create the client role `MOVIES_ADMIN` for the `movies-app` client;
-- create `USERS` group;
-- create `ADMINS` group;
-- add `USERS` group as realm default group;
-- assign `MOVIES_USER` client role to `USERS` group;
-- assign `MOVIES_USER` and `MOVIES_ADMIN` client roles to `ADMINS` group;
-- create `user` user;
-- assign `USERS` group to user;
-- create `admin` user;
+- create `company-services` realm.
+- disable the required action `Verify Profile`.
+- create `movies-app` client.
+- create the client role `MOVIES_USER` for the `movies-app` client.
+- create the client role `MOVIES_ADMIN` for the `movies-app` client.
+- create `USERS` group.
+- create `ADMINS` group.
+- add `USERS` group as realm default group.
+- assign `MOVIES_USER` client role to `USERS` group.
+- assign `MOVIES_USER` and `MOVIES_ADMIN` client roles to `ADMINS` group.
+- create `user` user.
+- assign `USERS` group to user.
+- create `admin` user.
 - assign `ADMINS` group to admin.
 
-## Running movies-app using Maven & Npm
+## Running movies-app using Maven & npm
 
 - **movies-api**
 
-  - Open a terminal and navigate to the `springboot-react-keycloak/movies-api` folder;
+  - Open a terminal and navigate to the `springboot-react-keycloak/movies-api` folder.
 
   - Run the following `Maven` command to start the application:
     ```bash
     ./mvnw clean spring-boot:run -Dspring-boot.run.jvmArguments="-Dserver.port=9080"
     ```
 
-  - We can also configure **Social Identity Providers** such as, `GitHub`, `Google`, `Facebook` and `Instagram`. I've written two articles in **Medium** where I explain step-by-step how to integrate [GitHub](https://medium.com/@ivangfr/integrating-github-as-a-social-identity-provider-in-keycloak-982f521a622f) and [Google](https://medium.com/@ivangfr/integrating-google-as-a-social-identity-provider-in-keycloak-c905577ec499).
+  - We can also configure **Social Identity Providers** such as `GitHub`, `Google`, `Facebook` and `Instagram`. I've written two articles in **Medium** where I explain step-by-step how to integrate [GitHub](https://medium.com/@ivangfr/integrating-github-as-a-social-identity-provider-in-keycloak-982f521a622f) and [Google](https://medium.com/@ivangfr/integrating-google-as-a-social-identity-provider-in-keycloak-c905577ec499).
 
 - **movies-ui**
 
-  - Open another terminal and navigate to the `springboot-react-keycloak/movies-ui` folder;
+  - Open another terminal and navigate to the `springboot-react-keycloak/movies-ui` folder.
 
   - Run the command below if you are running the application for the first time:
     ```bash
@@ -128,8 +131,8 @@ This script will:
 
 | Application | URL                                   | Credentials                           |
 |-------------|---------------------------------------|---------------------------------------|
-| movie-api   | http://localhost:9080/swagger-ui.html | [Access Token](#getting-access-token) |
-| movie-ui    | http://localhost:3000                 | `admin/admin` or `user/user`          |
+| movies-api  | http://localhost:9080/swagger-ui.html | [Access Token](#getting-access-token) |
+| movies-ui   | http://localhost:3000                 | `admin/admin` or `user/user`          |
 | Keycloak    | http://localhost:8080                 | `admin/admin`                         |
 
 ## Demo
@@ -138,7 +141,7 @@ This script will:
 
   ![demo-admin](documentation/demo-admin.gif)
 
-- The gif below shows a `user` logging in using his Github account; then he changes his avatar and comment on a movie:
+- The gif below shows a `user` logging in using his GitHub account; then he changes his avatar and comments on a movie:
 
   ![demo-user-github](documentation/demo-user-github.gif)
 
@@ -238,11 +241,11 @@ We can manage movies by directly accessing `movies-api` endpoints using the Swag
   docker exec -it mongodb mongosh moviesdb
   db.movies.find()
   ```
-  > Type `exit` to exit of MongoDB shell.
+  > Type `exit` to exit the MongoDB shell.
 
 ## Shutdown
 
-- To stop `movies-api` and `movies-ui`, go to the terminals where they are running and press `Ctrl+C`;
+- To stop `movies-api` and `movies-ui`, go to the terminals where they are running and press `Ctrl+C`.
 
 - To stop and remove docker containers, network and volumes, go to a terminal and, inside the `springboot-react-keycloak` root folder, run the command below:
   ```bash
@@ -251,7 +254,7 @@ We can manage movies by directly accessing `movies-api` endpoints using the Swag
 
 ## How to upgrade movies-ui dependencies to latest version
 
-- In a terminal, make sure you are in the `springboot-react-keycloak/movies-ui` folder;
+- In a terminal, make sure you are in the `springboot-react-keycloak/movies-ui` folder.
 
 - Run the following commands:
   ```bash
@@ -260,3 +263,17 @@ We can manage movies by directly accessing `movies-api` endpoints using the Swag
   ncu -u
   npm install
   ```
+
+## How to optimize GIFs and PNGs in documentation folder
+
+\[**Medium**\]: [**How I Reduce GIF and Screenshot Sizes for My Technical Articles on macOS**](https://medium.com/itnext/how-i-reduce-gif-and-screenshot-sizes-for-my-technical-articles-on-macos-7fea331afc68)
+
+## Support
+
+If you find this useful, consider buying me a coffee:
+
+<a href="https://buymeacoffee.com/ivan.franchin"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee" height="50"></a>
+
+## License
+
+This project is licensed under the [MIT License](./LICENSE).

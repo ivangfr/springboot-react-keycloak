@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-MONGO_VERSION="8.2.5"
-POSTGRES_VERSION="18.0"
-KEYCLOAK_VERSION="26.4.7"
+MONGO_VERSION="8.3.18"
+POSTGRES_VERSION="19.0"
+KEYCLOAK_VERSION="26.8.2"
 
 source scripts/my-functions.sh
 
