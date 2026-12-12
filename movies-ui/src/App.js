@@ -1,7 +1,12 @@
 import React from 'react'
 import { ReactKeycloakProvider } from '@react-keycloak/web'
 import Keycloak from 'keycloak-js'
-import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom'
+import {
+  BrowserRouter as Router,
+  Routes,
+  Route,
+  Navigate
+} from 'react-router-dom'
 import Home from './components/home/Home'
 import { moviesApi } from './components/misc/MoviesApi'
 import Navbar from './components/misc/Navbar'
@@ -16,8 +21,8 @@ import { config } from './Constants'
 function App() {
   const keycloak = new Keycloak({
     url: `${config.url.KEYCLOAK_BASE_URL}`,
-    realm: "company-services",
-    clientId: "movies-app"
+    realm: 'company-services',
+    clientId: 'movies-app'
   })
   const initOptions = { pkceMethod: 'S256' }
 
@@ -40,8 +45,11 @@ function App() {
     <Dimmer inverted active={true} page>
       <Header style={{ color: '#4d4d4d' }} as='h2' icon inverted>
         <Icon loading name='cog' />
-        <Header.Content>Keycloak is loading
-          <Header.Subheader style={{ color: '#4d4d4d' }}>or running authorization code flow with PKCE</Header.Subheader>
+        <Header.Content>
+          Keycloak is loading
+          <Header.Subheader style={{ color: '#4d4d4d' }}>
+            or running authorization code flow with PKCE
+          </Header.Subheader>
         </Header.Content>
       </Header>
     </Dimmer>
@@ -60,10 +68,31 @@ function App() {
           <Route path='/' element={<Home />} />
           <Route path='/home' element={<Home />} />
           <Route path='/movies/:id' element={<MovieDetail />} />
-          <Route path="/movies" element={<PrivateRoute><MoviesPage /></PrivateRoute>} />
-          <Route path="/wizard" element={<PrivateRoute><MovieWizard /></PrivateRoute>} />
-          <Route path="/settings" element={<PrivateRoute><UserSettings /></PrivateRoute>} />
-          <Route path="*" element={<Navigate to="/" />} />
+          <Route
+            path='/movies'
+            element={
+              <PrivateRoute>
+                <MoviesPage />
+              </PrivateRoute>
+            }
+          />
+          <Route
+            path='/wizard'
+            element={
+              <PrivateRoute>
+                <MovieWizard />
+              </PrivateRoute>
+            }
+          />
+          <Route
+            path='/settings'
+            element={
+              <PrivateRoute>
+                <UserSettings />
+              </PrivateRoute>
+            }
+          />
+          <Route path='*' element={<Navigate to='/' />} />
         </Routes>
       </Router>
     </ReactKeycloakProvider>

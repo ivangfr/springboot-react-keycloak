@@ -25,12 +25,12 @@ function Home() {
     fetchMovies()
   }, [])
 
-  return (
-    isLoading ? <></> : (
-      <Container>
-        <MovieList movies={movies} />
-      </Container>
-    )
+  return isLoading ? (
+    <></>
+  ) : (
+    <Container>
+      <MovieList movies={movies} />
+    </Container>
   )
 }
 

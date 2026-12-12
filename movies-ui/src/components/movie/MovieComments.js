@@ -1,5 +1,5 @@
 import React from 'react'
-import Moment from 'react-moment';
+import Moment from 'react-moment'
 import { Header, Comment, Divider } from 'semantic-ui-react'
 import { getAvatarUrl } from '../misc/Helpers'
 
@@ -20,7 +20,7 @@ function MovieComments({ comments }) {
         <Comment.Content>
           <Comment.Author as='a'>{comment.username}</Comment.Author>
           <Comment.Metadata>
-            <Moment format="YYYY-MM-DDTHH:mm:ssZ">{comment.timestamp}</Moment>
+            <Moment format='YYYY-MM-DDTHH:mm:ssZ'>{comment.timestamp}</Moment>
           </Comment.Metadata>
           <Comment.Text>{comment.text}</Comment.Text>
         </Comment.Content>
@@ -32,9 +32,7 @@ function MovieComments({ comments }) {
     <>
       <Header>Comments</Header>
       <Divider />
-      <Comment.Group style={style}>
-        {commentList}
-      </Comment.Group>
+      <Comment.Group style={style}>{commentList}</Comment.Group>
     </>
   )
 }

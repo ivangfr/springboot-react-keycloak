@@ -12,7 +12,6 @@ import org.springframework.validation.annotation.Validated;
 @ConfigurationProperties(prefix = "jwt.auth.converter")
 public class JwtAuthConverterProperties {
 
-    @NotBlank
-    private String resourceId;
-    private String principalAttribute;
+  @NotBlank private String resourceId;
+  private String principalAttribute;
 }

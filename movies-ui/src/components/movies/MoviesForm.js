@@ -46,7 +46,9 @@ function MoviesForm({ form, handleChange, handleSaveMovie, clearForm }) {
       <Button.Group fluid>
         <Button onClick={clearForm}>Cancel</Button>
         <Button.Or />
-        <Button positive onClick={handleSaveMovie}>Save</Button>
+        <Button positive onClick={handleSaveMovie}>
+          Save
+        </Button>
       </Button.Group>
     </Form>
   )

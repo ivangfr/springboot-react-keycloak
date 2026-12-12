@@ -264,6 +264,36 @@ We can manage movies by directly accessing `movies-api` endpoints using the Swag
   npm install
   ```
 
+## Code Formatting
+
+- **Spring Boot module** (`movies-api`): Code is formatted using [Spotless](https://github.com/diffplug/spotless/tree/main/plugin-maven) with [Google Java Format](https://github.com/google/google-java-format).
+
+  To check or apply formatting, make sure you are inside the module folder and run the following command:
+
+  - **Check formatting**:
+    ```bash
+    ./mvnw spotless:check
+    ```
+
+  - **Auto-fix formatting**:
+    ```bash
+    ./mvnw spotless:apply
+    ```
+
+- **React module** (`movies-ui`): Code is formatted using [Prettier](https://prettier.io/) with rules aligned to the project's style guide (2-space indentation, single quotes, no trailing semicolons). ESLint conflicts are resolved via `eslint-config-prettier`. Configuration is defined in `.prettierrc` (formatting rules) and `.editorconfig` (editor consistency).
+
+  To check or apply formatting, make sure you are inside the `movies-ui` folder and run the following commands:
+
+  - **Check formatting**:
+    ```bash
+    npm run format:check
+    ```
+
+  - **Auto-fix formatting**:
+    ```bash
+    npm run format
+    ```
+
 ## How to optimize GIFs and PNGs in documentation folder
 
 \[**Medium**\]: [**How I Reduce GIF and Screenshot Sizes for My Technical Articles on macOS**](https://medium.com/itnext/how-i-reduce-gif-and-screenshot-sizes-for-my-technical-articles-on-macos-7fea331afc68)

@@ -23,36 +23,52 @@ function Navbar() {
   }
 
   const getLogInOutText = () => {
-    return keycloak.authenticated ? "Logout" : "Login"
+    return keycloak.authenticated ? 'Logout' : 'Login'
   }
 
   const getAdminMenuStyle = () => {
-    return keycloak.authenticated && isAdmin(keycloak) ? { "display": "block" } : { "display": "none" }
+    return keycloak.authenticated && isAdmin(keycloak)
+      ? { display: 'block' }
+      : { display: 'none' }
   }
 
   return (
     <Menu stackable>
       <Container>
         <Menu.Item header>Movies UI</Menu.Item>
-        <Menu.Item as={NavLink} end to="/home">Home</Menu.Item>
+        <Menu.Item as={NavLink} end to='/home'>
+          Home
+        </Menu.Item>
         <Dropdown item text='Admin' style={getAdminMenuStyle()}>
           <Dropdown.Menu>
-            <Dropdown.Item as={NavLink} end to="/movies">Movies</Dropdown.Item>
-            <Dropdown.Item as={NavLink} end to="/wizard">Movie Wizard</Dropdown.Item>
+            <Dropdown.Item as={NavLink} end to='/movies'>
+              Movies
+            </Dropdown.Item>
+            <Dropdown.Item as={NavLink} end to='/wizard'>
+              Movie Wizard
+            </Dropdown.Item>
           </Dropdown.Menu>
         </Dropdown>
         <Menu.Menu position='right'>
-          {keycloak.authenticated &&
-            <Dropdown text={`Hi ${getUsername()}`} pointing className='link item'>
+          {keycloak.authenticated && (
+            <Dropdown
+              text={`Hi ${getUsername()}`}
+              pointing
+              className='link item'
+            >
               <Dropdown.Menu>
-                <Dropdown.Item as={NavLink} to="/settings">Settings</Dropdown.Item>
+                <Dropdown.Item as={NavLink} to='/settings'>
+                  Settings
+                </Dropdown.Item>
               </Dropdown.Menu>
             </Dropdown>
-          }
-          <Menu.Item as={NavLink} end to="/login" onClick={handleLogInOut}>{getLogInOutText()}</Menu.Item>
+          )}
+          <Menu.Item as={NavLink} end to='/login' onClick={handleLogInOut}>
+            {getLogInOutText()}
+          </Menu.Item>
         </Menu.Menu>
       </Container>
-    </Menu >
+    </Menu>
   )
 }
 

@@ -12,7 +12,6 @@ import { useNavigate } from 'react-router-dom'
 import { useKeycloak } from '@react-keycloak/web'
 
 function MovieWizard() {
-
   const [step, setStep] = useState(1)
 
   // Search Step
@@ -53,19 +52,19 @@ function MovieWizard() {
   }
 
   const handleChange = (e) => {
-    const { id, value } = e.target;
+    const { id, value } = e.target
     if (id === 'searchText') {
-      setSearchText(value);
+      setSearchText(value)
     } else if (id === 'imdbId') {
-      setImdbId(value);
+      setImdbId(value)
     } else if (id === 'title') {
-      setTitle(value);
+      setTitle(value)
     } else if (id === 'director') {
-      setDirector(value);
+      setDirector(value)
     } else if (id === 'year') {
-      setYear(value);
+      setYear(value)
     } else if (id === 'poster') {
-      setPoster(value);
+      setPoster(value)
     }
   }
 
@@ -117,7 +116,7 @@ function MovieWizard() {
     const movie = { imdbId, title, director, year, poster }
     try {
       await moviesApi.saveMovie(movie, keycloak.token)
-      navigate("/home")
+      navigate('/home')
     } catch (error) {
       handleLogError(error)
     }
@@ -168,16 +167,14 @@ function MovieWizard() {
       )
     } else if (step === 3) {
       const movie = { imdbId, title, director, year, poster }
-      stepContent = (
-        <CompleteStep movie={movie} />
-      )
+      stepContent = <CompleteStep movie={movie} />
     }
 
     return (
       <Container>
         <Grid columns={2}>
           <Grid.Column mobile={16} tablet={4} computer={4}>
-            <Step.Group fluid vertical >
+            <Step.Group fluid vertical>
               <Step active={step === 1}>
                 <Icon name='search' />
                 <Step.Content>
@@ -204,20 +201,21 @@ function MovieWizard() {
             </Step.Group>
 
             <Button.Group fluid>
-              <Button
-                disabled={step === 1}
-                onClick={handlePreviousStep}>Back</Button>
+              <Button disabled={step === 1} onClick={handlePreviousStep}>
+                Back
+              </Button>
               <Button.Or />
-              <Button
-                positive
-                disabled={step === 3}
-                onClick={handleNextStep}>Next</Button>
+              <Button positive disabled={step === 3} onClick={handleNextStep}>
+                Next
+              </Button>
             </Button.Group>
 
             {step === 3 && (
               <>
                 <Divider />
-                <Button fluid color='blue' onClick={handleCreateMovie}>Create</Button>
+                <Button fluid color='blue' onClick={handleCreateMovie}>
+                  Create
+                </Button>
               </>
             )}
           </Grid.Column>
@@ -229,8 +227,11 @@ function MovieWizard() {
     )
   }
 
-
-  return keycloak && keycloak.authenticated && isAdmin(keycloak) ? getContent() : <Navigate to='/' />
+  return keycloak && keycloak.authenticated && isAdmin(keycloak) ? (
+    getContent()
+  ) : (
+    <Navigate to='/' />
+  )
 }
 
 export default MovieWizard

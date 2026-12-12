@@ -1,7 +1,12 @@
 import React from 'react'
 import { Header, Form, Dimmer, Divider } from 'semantic-ui-react'
 
-function MovieCommentForm({ authenticated, commentText, handleAddComment, handleChange }) {
+function MovieCommentForm({
+  authenticated,
+  commentText,
+  handleAddComment,
+  handleChange
+}) {
   return (
     <>
       <Header>Add a comment</Header>

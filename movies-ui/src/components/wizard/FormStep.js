@@ -1,7 +1,18 @@
 import React from 'react'
 import { Form, Segment } from 'semantic-ui-react'
 
-function FormStep({ imdbId, title, director, year, poster, imdbIdError, titleError, directorError, yearError, handleChange }) {
+function FormStep({
+  imdbId,
+  title,
+  director,
+  year,
+  poster,
+  imdbIdError,
+  titleError,
+  directorError,
+  yearError,
+  handleChange
+}) {
   return (
     <Segment>
       <Form>

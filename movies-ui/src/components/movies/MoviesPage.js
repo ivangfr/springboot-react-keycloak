@@ -1,5 +1,12 @@
 import React, { useEffect, useState } from 'react'
-import { Container, Grid, Header, Segment, Icon, Divider } from 'semantic-ui-react'
+import {
+  Container,
+  Grid,
+  Header,
+  Segment,
+  Icon,
+  Divider
+} from 'semantic-ui-react'
 import { handleLogError } from '../misc/Helpers'
 import { moviesApi } from '../misc/MoviesApi'
 import MoviesForm from './MoviesForm'
@@ -31,7 +38,6 @@ const modalInitialState = {
 }
 
 function MoviesPage() {
-
   const [movies, setMovies] = useState([])
   const [form, setForm] = useState({ ...formInitialState })
   const [modal, setModal] = useState({ ...modalInitialState })
@@ -171,10 +177,7 @@ function MoviesPage() {
         </Grid.Column>
       </Grid>
 
-      <ConfirmationModal
-        modal={modal}
-        movie={movieToBeDeleted}
-      />
+      <ConfirmationModal modal={modal} movie={movieToBeDeleted} />
     </Container>
   )
 }

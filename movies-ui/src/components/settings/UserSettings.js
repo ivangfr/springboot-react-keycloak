@@ -1,7 +1,14 @@
 import React, { useEffect, useState } from 'react'
 import { moviesApi } from '../misc/MoviesApi'
 import { handleLogError } from '../misc/Helpers'
-import { Container, Form, Segment, Button, Divider, Grid } from 'semantic-ui-react'
+import {
+  Container,
+  Form,
+  Segment,
+  Button,
+  Divider,
+  Grid
+} from 'semantic-ui-react'
 import { getAvatarUrl } from '../misc/Helpers'
 import { useNavigate } from 'react-router-dom'
 import { useKeycloak } from '@react-keycloak/web'
@@ -37,7 +44,7 @@ function UserSettings() {
   }
 
   const handleCancel = () => {
-    navigate("/")
+    navigate('/')
   }
 
   const handleSave = async () => {
@@ -45,18 +52,21 @@ function UserSettings() {
       const userExtra = { avatar }
       await moviesApi.saveUserExtrasMe(keycloak.token, userExtra)
       keycloak['avatar'] = avatar
-      navigate("/")
+      navigate('/')
     } catch (error) {
       handleLogError(error)
     }
   }
 
-  const avatarImage = !avatar ? <></> :
+  const avatarImage = !avatar ? (
+    <></>
+  ) : (
     <img
       src={getAvatarUrl(avatar)}
       onLoad={() => setImageLoading(false)}
       alt='user-avatar'
     />
+  )
 
   return (
     <Container>
@@ -65,16 +75,27 @@ function UserSettings() {
           <Segment style={{ width: '330px' }}>
             <Form>
               <strong>Avatar</strong>
-              <div style={{ height: 300 }}>
-                {avatarImage}
-              </div>
+              <div style={{ height: 300 }}>{avatarImage}</div>
               <Divider />
-              <Button fluid onClick={handleSuffle} color='blue' disabled={imageLoading}>Shuffle</Button>
+              <Button
+                fluid
+                onClick={handleSuffle}
+                color='blue'
+                disabled={imageLoading}
+              >
+                Shuffle
+              </Button>
               <Divider />
               <Button.Group fluid>
                 <Button onClick={handleCancel}>Cancel</Button>
                 <Button.Or />
-                <Button disabled={originalAvatar === avatar} onClick={handleSave} positive>Save</Button>
+                <Button
+                  disabled={originalAvatar === avatar}
+                  onClick={handleSave}
+                  positive
+                >
+                  Save
+                </Button>
               </Button.Group>
             </Form>
           </Segment>

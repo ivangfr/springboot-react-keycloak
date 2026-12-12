@@ -1,21 +1,37 @@
 import React from 'react'
 import { Form, Segment, Table } from 'semantic-ui-react'
 
-function SearchStep({ searchText, isLoading, movies, selectedMovie, handleChange, handleSearchMovies, handleTableSelection }) {
-  const movieList = movies ? movies.map(movie => {
-    const active = movie && selectedMovie && movie.imdbId === selectedMovie.imdbId
-    return (
-      <Table.Row key={movie.imdbId} active={active} onClick={() => handleTableSelection(movie)}>
-        <Table.Cell>{movie.imdbId}</Table.Cell>
-        <Table.Cell>{movie.title}</Table.Cell>
-        <Table.Cell>{movie.director}</Table.Cell>
-        <Table.Cell>{movie.year}</Table.Cell>
-      </Table.Row>
-    )
-  }) : (<Table.Row>
-    <Table.Cell></Table.Cell>
-  </Table.Row>
-    )
+function SearchStep({
+  searchText,
+  isLoading,
+  movies,
+  selectedMovie,
+  handleChange,
+  handleSearchMovies,
+  handleTableSelection
+}) {
+  const movieList = movies ? (
+    movies.map((movie) => {
+      const active =
+        movie && selectedMovie && movie.imdbId === selectedMovie.imdbId
+      return (
+        <Table.Row
+          key={movie.imdbId}
+          active={active}
+          onClick={() => handleTableSelection(movie)}
+        >
+          <Table.Cell>{movie.imdbId}</Table.Cell>
+          <Table.Cell>{movie.title}</Table.Cell>
+          <Table.Cell>{movie.director}</Table.Cell>
+          <Table.Cell>{movie.year}</Table.Cell>
+        </Table.Row>
+      )
+    })
+  ) : (
+    <Table.Row>
+      <Table.Cell></Table.Cell>
+    </Table.Row>
+  )
 
   return (
     <Segment loading={isLoading}>
@@ -49,9 +65,7 @@ function SearchStep({ searchText, isLoading, movies, selectedMovie, handleChange
           </Table.Row>
         </Table.Header>
 
-        <Table.Body>
-          {movieList}
-        </Table.Body>
+        <Table.Body>{movieList}</Table.Body>
       </Table>
     </Segment>
   )

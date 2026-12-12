@@ -8,11 +8,10 @@ import org.springframework.data.mongodb.core.mapping.Document;
 @Document(collection = "userextras")
 public class UserExtra {
 
-    @Id
-    private String username;
-    private String avatar;
+  @Id private String username;
+  private String avatar;
 
-    public UserExtra(String username) {
-        this.username = username;
-    }
+  public UserExtra(String username) {
+    this.username = username;
+  }
 }
