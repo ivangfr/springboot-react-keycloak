@@ -26,7 +26,7 @@ function App() {
   })
   const initOptions = { pkceMethod: 'S256' }
 
-  const handleOnEvent = async (event, error) => {
+  const handleOnEvent = async (event) => {
     if (event === 'onAuthSuccess') {
       if (keycloak.authenticated) {
         let response = await moviesApi.getUserExtrasMe(keycloak.token)

@@ -63,7 +63,7 @@ On [ivangfr.github.io](https://ivangfr.github.io), I have compiled my Proof-of-C
 
   Once we have the API KEY, create a file called `.env.local` in the `springboot-react-keycloak/movies-ui` folder with the following content:
   ```text
-  REACT_APP_OMDB_API_KEY=<your-api-key>
+  VITE_OMDB_API_KEY=<your-api-key>
   ```
 
 ## PKCE
