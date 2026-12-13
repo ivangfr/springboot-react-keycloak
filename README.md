@@ -49,7 +49,7 @@ On [ivangfr.github.io](https://ivangfr.github.io), I have compiled my Proof-of-C
 
   `React` frontend application where `users` can see and comment movies and `admins` can manage movies. To access the application, `user` / `admin` must log in using his/her username and password. Those credentials are managed by `Keycloak`. All the requests from `movies-ui` to secured endpoints in `movies-api` include an access token (JWT) that is generated when `user` / `admin` logs in.
   
-  `movies-ui` uses [`Semantic UI React`](https://react.semantic-ui.com/) as CSS-styled framework.
+  `movies-ui` is built with [`React 19`](https://react.dev/) and [`Vite`](https://vite.dev/), and uses [`Mantine`](https://mantine.dev/) as its component library. Authentication is handled directly with [`keycloak-js`](https://www.keycloak.org/securing-apps/javascript-adapter).
 
 ## Prerequisites
 
@@ -137,13 +137,9 @@ This script will:
 
 ## Demo
 
-- The gif below shows an `admin` logging in and adding one movie using the wizard feature:
+The gif below shows an `admin` logging in and adding one movie using the wizard feature:
 
-  ![demo-admin](documentation/demo-admin.gif)
-
-- The gif below shows a `user` logging in using his GitHub account; then he changes his avatar and comments on a movie:
-
-  ![demo-user-github](documentation/demo-user-github.gif)
+![demo-admin](documentation/demo-admin.gif)
 
 ## Testing movies-api endpoints
 

@@ -1,35 +1,41 @@
-import React from 'react'
-import { Card, Image } from 'semantic-ui-react'
+import { Card, Image, Text } from '@mantine/core'
 import { Link } from 'react-router-dom'
 
 function MovieCard({ movie, link }) {
   const content = (
     <>
-      <Image
-        src={movie.poster ? movie.poster : '/images/movie-poster.jpg'}
-        wrapped
-        ui={false}
-      />
-      <Card.Content textAlign='center'>
-        <Card.Header>{movie.title}</Card.Header>
-      </Card.Content>
-      <Card.Content>
-        <Card.Description>
-          imdbID: <strong>{movie.imdbId}</strong>
-        </Card.Description>
-        <Card.Description>
-          Author: <strong>{movie.director}</strong>
-        </Card.Description>
-        <Card.Description>
-          Year: <strong>{movie.year}</strong>
-        </Card.Description>
-      </Card.Content>
+      <Card.Section>
+        <Image
+          src={movie.poster ? movie.poster : '/images/movie-poster.jpg'}
+          alt={movie.title}
+          fit='cover'
+        />
+      </Card.Section>
+      <Text fw={700} ta='center' mt='sm'>
+        {movie.title}
+      </Text>
+      <Text size='sm' c='dimmed'>
+        imdbID: <strong>{movie.imdbId}</strong>
+      </Text>
+      <Text size='sm' c='dimmed'>
+        Author: <strong>{movie.director}</strong>
+      </Text>
+      <Text size='sm' c='dimmed'>
+        Year: <strong>{movie.year}</strong>
+      </Text>
     </>
   )
-  return !link ? (
-    <Card>{content}</Card>
-  ) : (
-    <Card as={Link} to={`/movies/${movie.imdbId}`}>
+
+  return (
+    <Card
+      withBorder
+      shadow='sm'
+      radius='md'
+      padding='md'
+      component={link ? Link : 'div'}
+      to={link ? `/movies/${movie.imdbId}` : undefined}
+      style={link ? { cursor: 'pointer' } : undefined}
+    >
       {content}
     </Card>
   )

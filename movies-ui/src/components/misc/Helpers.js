@@ -4,12 +4,14 @@ export const getAvatarUrl = (text) => {
   return `${config.url.AVATARS_DICEBEAR_URL}/avataaars/svg?seed=${text}`
 }
 
-export const isAdmin = (keycloak) => {
-  return (
-    keycloak?.tokenParsed?.resource_access?.['movies-app']?.roles?.includes(
-      'MOVIES_ADMIN'
-    ) ?? false
-  )
+export const formatTimestamp = (value) => {
+  if (!value) {
+    return ''
+  }
+  return new Intl.DateTimeFormat(undefined, {
+    dateStyle: 'medium',
+    timeStyle: 'short'
+  }).format(new Date(value))
 }
 
 export const handleLogError = (error) => {

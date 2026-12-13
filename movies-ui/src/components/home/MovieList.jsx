@@ -1,22 +1,25 @@
-import React from 'react'
-import { Card, Header, Segment } from 'semantic-ui-react'
+import { Box, Flex, Paper, Text } from '@mantine/core'
 import MovieCard from './MovieCard'
 
 function MovieList({ movies }) {
-  const movieList = movies.map((movie) => (
-    <MovieCard key={movie.imdbId} movie={movie} link={true} />
-  ))
+  if (!movies || movies.length === 0) {
+    return (
+      <Paper withBorder p='xl' radius='md'>
+        <Text ta='center' c='dimmed'>
+          No movies
+        </Text>
+      </Paper>
+    )
+  }
 
-  return movies.length > 0 ? (
-    <Card.Group doubling centered>
-      {movieList}
-    </Card.Group>
-  ) : (
-    <Segment padded color='blue'>
-      <Header textAlign='center' as='h4'>
-        No movies
-      </Header>
-    </Segment>
+  return (
+    <Flex wrap='wrap' justify='center' align='flex-start' gap='md'>
+      {movies.map((movie) => (
+        <Box key={movie.imdbId} w={{ base: '100%', xs: 260 }}>
+          <MovieCard movie={movie} link />
+        </Box>
+      ))}
+    </Flex>
   )
 }
 

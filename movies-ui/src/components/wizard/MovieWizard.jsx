@@ -1,15 +1,22 @@
-import React, { useState } from 'react'
-import { Button, Container, Grid, Icon, Step, Divider } from 'semantic-ui-react'
+import { useState } from 'react'
+import { Navigate, useNavigate } from 'react-router-dom'
+import {
+  Button,
+  Container,
+  Grid,
+  Group,
+  Paper,
+  Stepper,
+  Title
+} from '@mantine/core'
+import { IconFlag, IconMovie, IconSearch } from '@tabler/icons-react'
+import { useKeycloak } from '../context/KeycloakContext'
 import { handleLogError } from '../misc/Helpers'
 import { moviesApi } from '../misc/MoviesApi'
 import { omdbApi } from '../misc/OmdbApi'
 import CompleteStep from './CompleteStep'
 import FormStep from './FormStep'
 import SearchStep from './SearchStep'
-import { Navigate } from 'react-router-dom'
-import { isAdmin } from '../misc/Helpers'
-import { useNavigate } from 'react-router-dom'
-import { useKeycloak } from '@react-keycloak/web'
 
 function MovieWizard() {
   const [step, setStep] = useState(1)
@@ -32,7 +39,7 @@ function MovieWizard() {
   const [yearError, setYearError] = useState(false)
 
   const navigate = useNavigate()
-  const { keycloak } = useKeycloak()
+  const { isAdmin, token } = useKeycloak()
 
   const handlePreviousStep = () => {
     if (step === 2) {
@@ -90,19 +97,18 @@ function MovieWizard() {
     try {
       setIsLoading(true)
       const response = await omdbApi.getMovies(searchText)
-      let moviesArr = []
+      const moviesArr = []
       const { Error } = response.data
       if (Error) {
         console.log(Error)
       } else {
-        const movie = {
+        moviesArr.push({
           imdbId: response.data.imdbID,
           title: response.data.Title,
           director: response.data.Director,
           year: response.data.Year,
           poster: response.data.Poster
-        }
-        moviesArr.push(movie)
+        })
       }
       setMovies(moviesArr)
     } catch (error) {
@@ -115,7 +121,7 @@ function MovieWizard() {
   const handleCreateMovie = async () => {
     const movie = { imdbId, title, director, year, poster }
     try {
-      await moviesApi.saveMovie(movie, keycloak.token)
+      await moviesApi.saveMovie(movie, token)
       navigate('/home')
     } catch (error) {
       handleLogError(error)
@@ -136,101 +142,91 @@ function MovieWizard() {
     return !(imdbIdError || titleError || directorError || yearError)
   }
 
-  const getContent = () => {
-    let stepContent = null
-    if (step === 1) {
-      stepContent = (
-        <SearchStep
-          searchText={searchText}
-          isLoading={isLoading}
-          movies={movies}
-          selectedMovie={selectedMovie}
-          handleChange={handleChange}
-          handleSearchMovies={handleSearchMovies}
-          handleTableSelection={handleTableSelection}
-        />
-      )
-    } else if (step === 2) {
-      stepContent = (
-        <FormStep
-          imdbId={imdbId}
-          title={title}
-          director={director}
-          year={year}
-          poster={poster}
-          imdbIdError={imdbIdError}
-          titleError={titleError}
-          directorError={directorError}
-          yearError={yearError}
-          handleChange={handleChange}
-        />
-      )
-    } else if (step === 3) {
-      const movie = { imdbId, title, director, year, poster }
-      stepContent = <CompleteStep movie={movie} />
-    }
+  if (!isAdmin) {
+    return <Navigate to='/' />
+  }
 
-    return (
-      <Container>
-        <Grid columns={2}>
-          <Grid.Column mobile={16} tablet={4} computer={4}>
-            <Step.Group fluid vertical>
-              <Step active={step === 1}>
-                <Icon name='search' />
-                <Step.Content>
-                  <Step.Title>Search</Step.Title>
-                  <Step.Description>Search movie</Step.Description>
-                </Step.Content>
-              </Step>
-
-              <Step active={step === 2}>
-                <Icon name='film' />
-                <Step.Content>
-                  <Step.Title>Movie</Step.Title>
-                  <Step.Description>Movie Form</Step.Description>
-                </Step.Content>
-              </Step>
-
-              <Step active={step === 3}>
-                <Icon name='flag checkered' />
-                <Step.Content>
-                  <Step.Title>Complete</Step.Title>
-                  <Step.Description>Preview and complete</Step.Description>
-                </Step.Content>
-              </Step>
-            </Step.Group>
-
-            <Button.Group fluid>
-              <Button disabled={step === 1} onClick={handlePreviousStep}>
-                Back
-              </Button>
-              <Button.Or />
-              <Button positive disabled={step === 3} onClick={handleNextStep}>
-                Next
-              </Button>
-            </Button.Group>
-
-            {step === 3 && (
-              <>
-                <Divider />
-                <Button fluid color='blue' onClick={handleCreateMovie}>
-                  Create
-                </Button>
-              </>
-            )}
-          </Grid.Column>
-          <Grid.Column mobile={16} tablet={12} computer={12}>
-            {stepContent}
-          </Grid.Column>
-        </Grid>
-      </Container>
+  let stepContent = null
+  if (step === 1) {
+    stepContent = (
+      <SearchStep
+        searchText={searchText}
+        isLoading={isLoading}
+        movies={movies}
+        selectedMovie={selectedMovie}
+        handleChange={handleChange}
+        handleSearchMovies={handleSearchMovies}
+        handleTableSelection={handleTableSelection}
+      />
+    )
+  } else if (step === 2) {
+    stepContent = (
+      <FormStep
+        imdbId={imdbId}
+        title={title}
+        director={director}
+        year={year}
+        poster={poster}
+        imdbIdError={imdbIdError}
+        titleError={titleError}
+        directorError={directorError}
+        yearError={yearError}
+        handleChange={handleChange}
+      />
+    )
+  } else if (step === 3) {
+    stepContent = (
+      <CompleteStep movie={{ imdbId, title, director, year, poster }} />
     )
   }
 
-  return keycloak && keycloak.authenticated && isAdmin(keycloak) ? (
-    getContent()
-  ) : (
-    <Navigate to='/' />
+  return (
+    <Container size='lg' mt='md'>
+      <Grid gutter='lg'>
+        <Grid.Col span={{ base: 12, md: 4 }}>
+          <Paper withBorder p='md' radius='md'>
+            <Title order={4} mb='md'>
+              Movie Wizard
+            </Title>
+            <Stepper active={step - 1} orientation='vertical' size='sm'>
+              <Stepper.Step
+                icon={<IconSearch size={18} />}
+                label='Search'
+                description='Search movie'
+              />
+              <Stepper.Step
+                icon={<IconMovie size={18} />}
+                label='Movie'
+                description='Movie Form'
+              />
+              <Stepper.Step
+                icon={<IconFlag size={18} />}
+                label='Complete'
+                description='Preview and complete'
+              />
+            </Stepper>
+            <Group grow mt='md'>
+              <Button
+                variant='default'
+                disabled={step === 1}
+                onClick={handlePreviousStep}
+              >
+                Back
+              </Button>
+              <Button disabled={step === 3} onClick={handleNextStep}>
+                Next
+              </Button>
+            </Group>
+            {step === 3 && (
+              <Button fullWidth mt='md' onClick={handleCreateMovie}>
+                Create
+              </Button>
+            )}
+          </Paper>
+        </Grid.Col>
+        <Grid.Col span={{ base: 12, md: 8 }}>{stepContent}</Grid.Col>
+      </Grid>
+    </Container>
   )
 }
 

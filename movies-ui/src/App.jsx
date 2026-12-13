@@ -1,69 +1,47 @@
-import React from 'react'
-import { ReactKeycloakProvider } from '@react-keycloak/web'
-import Keycloak from 'keycloak-js'
 import {
   BrowserRouter as Router,
   Routes,
   Route,
   Navigate
 } from 'react-router-dom'
+import { AppShell, Center, Loader, Stack, Text } from '@mantine/core'
+import {
+  KeycloakProvider,
+  useKeycloak
+} from './components/context/KeycloakContext'
 import Home from './components/home/Home'
-import { moviesApi } from './components/misc/MoviesApi'
 import Navbar from './components/misc/Navbar'
 import PrivateRoute from './components/misc/PrivateRoute'
 import MoviesPage from './components/movies/MoviesPage'
 import UserSettings from './components/settings/UserSettings'
 import MovieWizard from './components/wizard/MovieWizard'
 import MovieDetail from './components/movie/MovieDetail'
-import { Dimmer, Header, Icon } from 'semantic-ui-react'
-import { config } from './Constants'
 
-function App() {
-  const keycloak = new Keycloak({
-    url: `${config.url.KEYCLOAK_BASE_URL}`,
-    realm: 'company-services',
-    clientId: 'movies-app'
-  })
-  const initOptions = { pkceMethod: 'S256' }
+function Loading() {
+  return (
+    <Center h='60vh'>
+      <Stack align='center' gap='xs'>
+        <Loader color='blue' />
+        <Text c='dimmed'>Keycloak is loading</Text>
+        <Text size='xs' c='dimmed'>
+          or running authorization code flow with PKCE
+        </Text>
+      </Stack>
+    </Center>
+  )
+}
 
-  const handleOnEvent = async (event) => {
-    if (event === 'onAuthSuccess') {
-      if (keycloak.authenticated) {
-        let response = await moviesApi.getUserExtrasMe(keycloak.token)
-        if (response.status === 404) {
-          const username = keycloak.tokenParsed.preferred_username
-          const userExtra = { avatar: username }
-          response = await moviesApi.saveUserExtrasMe(keycloak.token, userExtra)
-          console.log('UserExtra created for ' + username)
-        }
-        keycloak['avatar'] = response.data.avatar
-      }
-    }
+function AppContent() {
+  const { initialized } = useKeycloak()
+
+  if (!initialized) {
+    return <Loading />
   }
 
-  const loadingComponent = (
-    <Dimmer inverted active={true} page>
-      <Header style={{ color: '#4d4d4d' }} as='h2' icon inverted>
-        <Icon loading name='cog' />
-        <Header.Content>
-          Keycloak is loading
-          <Header.Subheader style={{ color: '#4d4d4d' }}>
-            or running authorization code flow with PKCE
-          </Header.Subheader>
-        </Header.Content>
-      </Header>
-    </Dimmer>
-  )
-
   return (
-    <ReactKeycloakProvider
-      authClient={keycloak}
-      initOptions={initOptions}
-      LoadingComponent={loadingComponent}
-      onEvent={(event, error) => handleOnEvent(event, error)}
-    >
-      <Router>
-        <Navbar />
+    <AppShell header={{ height: 64 }}>
+      <Navbar />
+      <AppShell.Main>
         <Routes>
           <Route path='/' element={<Home />} />
           <Route path='/home' element={<Home />} />
@@ -94,8 +72,18 @@ function App() {
           />
           <Route path='*' element={<Navigate to='/' />} />
         </Routes>
+      </AppShell.Main>
+    </AppShell>
+  )
+}
+
+function App() {
+  return (
+    <KeycloakProvider>
+      <Router>
+        <AppContent />
       </Router>
-    </ReactKeycloakProvider>
+    </KeycloakProvider>
   )
 }
 

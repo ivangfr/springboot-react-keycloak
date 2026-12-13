@@ -1,56 +1,54 @@
-import React from 'react'
-import { Button, Form } from 'semantic-ui-react'
+import { Button, Group, Stack, TextInput } from '@mantine/core'
 
 function MoviesForm({ form, handleChange, handleSaveMovie, clearForm }) {
   return (
-    <Form>
-      <Form.Input
-        fluid
+    <Stack gap='sm'>
+      <TextInput
         label='ImdbID *'
         id='imdbId'
+        name='imdbId'
         onChange={handleChange}
         value={form.imdbId}
-        error={form.imdbIdError}
+        error={form.imdbIdError && 'Required'}
       />
-      <Form.Input
-        fluid
+      <TextInput
         label='Title *'
         id='title'
+        name='title'
         onChange={handleChange}
         value={form.title}
-        error={form.titleError}
+        error={form.titleError && 'Required'}
       />
-      <Form.Input
-        fluid
+      <TextInput
         label='Director *'
         id='director'
+        name='director'
         onChange={handleChange}
         value={form.director}
-        error={form.directorError}
+        error={form.directorError && 'Required'}
       />
-      <Form.Input
-        fluid
+      <TextInput
         label='Year *'
         id='year'
+        name='year'
         onChange={handleChange}
         value={form.year}
-        error={form.yearError}
+        error={form.yearError && 'Required'}
       />
-      <Form.Input
-        fluid
+      <TextInput
         label='Poster'
         id='poster'
+        name='poster'
         onChange={handleChange}
         value={form.poster}
       />
-      <Button.Group fluid>
-        <Button onClick={clearForm}>Cancel</Button>
-        <Button.Or />
-        <Button positive onClick={handleSaveMovie}>
-          Save
+      <Group grow mt='sm'>
+        <Button variant='default' onClick={clearForm}>
+          Cancel
         </Button>
-      </Button.Group>
-    </Form>
+        <Button onClick={handleSaveMovie}>Save</Button>
+      </Group>
+    </Stack>
   )
 }
 

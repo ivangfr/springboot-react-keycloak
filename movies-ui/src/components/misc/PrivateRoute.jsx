@@ -1,14 +1,27 @@
-import React from 'react'
-import { useKeycloak } from '@react-keycloak/web'
+import { useEffect, useRef } from 'react'
+import { Center, Loader } from '@mantine/core'
+import { useKeycloak } from '../context/KeycloakContext'
 
 function PrivateRoute({ children }) {
-  const { keycloak } = useKeycloak()
+  const { authenticated, login } = useKeycloak()
+  const hasTriggeredLogin = useRef(false)
 
-  const Login = () => {
-    keycloak.login()
+  useEffect(() => {
+    if (!authenticated && !hasTriggeredLogin.current) {
+      hasTriggeredLogin.current = true
+      login()
+    }
+  }, [authenticated, login])
+
+  if (!authenticated) {
+    return (
+      <Center h='60vh'>
+        <Loader color='blue' />
+      </Center>
+    )
   }
 
-  return keycloak.authenticated ? children : <Login />
+  return children
 }
 
 export default PrivateRoute

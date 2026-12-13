@@ -1,5 +1,5 @@
-import React from 'react'
-import { Header, Form, Dimmer, Divider } from 'semantic-ui-react'
+import { Button, Group, Paper, Stack, Text, TextInput } from '@mantine/core'
+import { IconSend } from '@tabler/icons-react'
 
 function MovieCommentForm({
   authenticated,
@@ -7,37 +7,45 @@ function MovieCommentForm({
   handleAddComment,
   handleChange
 }) {
+  const handleSubmit = (e) => {
+    e.preventDefault()
+    if (!authenticated || commentText.trim() === '') {
+      return
+    }
+    handleAddComment()
+  }
+
   return (
-    <>
-      <Header>Add a comment</Header>
-      <Divider />
-      <Dimmer.Dimmable dimmed={!authenticated}>
-        <Form onSubmit={handleAddComment}>
-          <Form.Group inline>
-            <Form.Input
+    <Paper withBorder p='md' radius='md'>
+      <Stack gap='sm'>
+        <Text fw={600}>Add a comment</Text>
+        <form onSubmit={handleSubmit}>
+          <Group align='flex-end' wrap='nowrap'>
+            <TextInput
               id='commentText'
+              name='commentText'
               value={commentText}
               placeholder='Tell us more about ...'
-              style={{ resize: 'none' }}
               onChange={handleChange}
-              fluid
-              width={13}
+              disabled={!authenticated}
+              style={{ flex: 1 }}
             />
-            <Form.Button
-              content='Submit'
-              disabled={commentText.trim() === ''}
-              color='blue'
-              fluid
-              width={3}
-            />
-          </Form.Group>
-        </Form>
-
-        <Dimmer active={!authenticated}>
-          <Header inverted>To add a comment you must be logged in</Header>
-        </Dimmer>
-      </Dimmer.Dimmable>
-    </>
+            <Button
+              type='submit'
+              disabled={!authenticated || commentText.trim() === ''}
+              leftSection={<IconSend size={16} />}
+            >
+              Submit
+            </Button>
+          </Group>
+        </form>
+        {!authenticated && (
+          <Text size='sm' c='dimmed'>
+            To add a comment you must be logged in
+          </Text>
+        )}
+      </Stack>
+    </Paper>
   )
 }
 

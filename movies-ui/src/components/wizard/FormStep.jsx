@@ -1,5 +1,4 @@
-import React from 'react'
-import { Form, Segment } from 'semantic-ui-react'
+import { Paper, Stack, TextInput } from '@mantine/core'
 
 function FormStep({
   imdbId,
@@ -14,47 +13,49 @@ function FormStep({
   handleChange
 }) {
   return (
-    <Segment>
-      <Form>
-        <Form.Input
+    <Paper withBorder p='md' radius='md'>
+      <Stack gap='sm'>
+        <TextInput
           label='IMDB ID'
           id='imdbId'
+          name='imdbId'
           onChange={handleChange}
           value={imdbId}
-          error={imdbIdError}
+          error={imdbIdError && 'Required'}
         />
-        <Form.Input
-          fluid
+        <TextInput
           label='Title'
           id='title'
+          name='title'
           onChange={handleChange}
           value={title}
-          error={titleError}
+          error={titleError && 'Required'}
         />
-        <Form.Input
-          fluid
+        <TextInput
           label='Director'
           id='director'
+          name='director'
           onChange={handleChange}
           value={director}
-          error={directorError}
+          error={directorError && 'Required'}
         />
-        <Form.Input
+        <TextInput
           label='Year'
           id='year'
+          name='year'
           onChange={handleChange}
           value={year}
-          error={yearError}
+          error={yearError && 'Required'}
         />
-        <Form.Input
-          fluid
+        <TextInput
           label='Poster'
           id='poster'
+          name='poster'
           onChange={handleChange}
           value={poster}
         />
-      </Form>
-    </Segment>
+      </Stack>
+    </Paper>
   )
 }
 

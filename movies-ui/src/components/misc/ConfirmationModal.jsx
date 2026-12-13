@@ -1,29 +1,23 @@
-import React from 'react'
-import { Button, Modal } from 'semantic-ui-react'
+import { Button, Group, Modal, Text } from '@mantine/core'
 
 function ConfirmationModal({ modal, movie }) {
   const { isOpen, header, content, onClose, onAction } = modal
   return (
-    <Modal size='tiny' open={isOpen} onClose={onClose}>
-      <Modal.Header>{header}</Modal.Header>
-      <Modal.Content>
-        <p>{content}</p>
-      </Modal.Content>
-      <Modal.Actions>
-        <Button
-          negative
-          icon='thumbs down'
-          content='No'
-          onClick={() => onAction(false)}
-        />
-        <Button
-          positive
-          icon='thumbs up'
-          labelPosition='right'
-          content='Yes'
-          onClick={() => onAction(true, movie)}
-        />
-      </Modal.Actions>
+    <Modal
+      opened={isOpen}
+      onClose={onClose ?? (() => {})}
+      title={header}
+      centered
+    >
+      <Text>{content}</Text>
+      <Group justify='flex-end' mt='lg'>
+        <Button variant='default' color='red' onClick={() => onAction(false)}>
+          No
+        </Button>
+        <Button color='green' onClick={() => onAction(true, movie)}>
+          Yes
+        </Button>
+      </Group>
     </Modal>
   )
 }

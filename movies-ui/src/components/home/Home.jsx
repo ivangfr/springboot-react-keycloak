@@ -1,11 +1,11 @@
-import React, { useEffect, useState } from 'react'
-import { Container } from 'semantic-ui-react'
+import { useEffect, useState } from 'react'
+import { Box, Container, LoadingOverlay } from '@mantine/core'
 import { handleLogError } from '../misc/Helpers'
 import { moviesApi } from '../misc/MoviesApi'
 import MovieList from './MovieList'
 
 function Home() {
-  const [isLoading, setIsLoading] = useState(false)
+  const [isLoading, setIsLoading] = useState(true)
   const [movies, setMovies] = useState([])
 
   useEffect(() => {
@@ -13,9 +13,7 @@ function Home() {
       setIsLoading(true)
       try {
         const response = await moviesApi.getMovies()
-        const movies = response.data
-
-        setMovies(movies)
+        setMovies(response.data)
       } catch (error) {
         handleLogError(error)
       } finally {
@@ -25,11 +23,12 @@ function Home() {
     fetchMovies()
   }, [])
 
-  return isLoading ? (
-    <></>
-  ) : (
-    <Container>
-      <MovieList movies={movies} />
+  return (
+    <Container size='lg' mt='md'>
+      <Box pos='relative' mih={200}>
+        <LoadingOverlay visible={isLoading} />
+        <MovieList movies={movies} />
+      </Box>
     </Container>
   )
 }

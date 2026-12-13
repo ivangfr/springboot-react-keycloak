@@ -1,38 +1,39 @@
-import React from 'react'
-import Moment from 'react-moment'
-import { Header, Comment, Divider } from 'semantic-ui-react'
-import { getAvatarUrl } from '../misc/Helpers'
+import {
+  Avatar,
+  Divider,
+  Group,
+  ScrollArea,
+  Stack,
+  Text,
+  Title
+} from '@mantine/core'
+import { formatTimestamp, getAvatarUrl } from '../misc/Helpers'
 
 function MovieComments({ comments }) {
-  const height = window.innerHeight - 280
-  const style = {
-    height: height,
-    maxHeight: height,
-    overflowY: 'auto',
-    overflowX: 'hidden',
-    maxWidth: 'none'
-  }
-
-  const commentList = comments.map((comment, i) => {
-    return (
-      <Comment key={comment.username + i}>
-        <Comment.Avatar src={getAvatarUrl(comment.avatar)} />
-        <Comment.Content>
-          <Comment.Author as='a'>{comment.username}</Comment.Author>
-          <Comment.Metadata>
-            <Moment format='YYYY-MM-DDTHH:mm:ssZ'>{comment.timestamp}</Moment>
-          </Comment.Metadata>
-          <Comment.Text>{comment.text}</Comment.Text>
-        </Comment.Content>
-      </Comment>
-    )
-  })
-
   return (
     <>
-      <Header>Comments</Header>
-      <Divider />
-      <Comment.Group style={style}>{commentList}</Comment.Group>
+      <Title order={4} mt='md'>
+        Comments
+      </Title>
+      <Divider my='sm' />
+      <ScrollArea h={window.innerHeight - 360} type='auto'>
+        <Stack gap='md' pr='sm'>
+          {comments.map((comment, i) => (
+            <Group key={comment.username + i} align='flex-start' wrap='nowrap'>
+              <Avatar src={getAvatarUrl(comment.avatar)} radius='xl' />
+              <Stack gap={2}>
+                <Group gap='xs'>
+                  <Text fw={600}>{comment.username}</Text>
+                  <Text size='xs' c='dimmed'>
+                    {formatTimestamp(comment.timestamp)}
+                  </Text>
+                </Group>
+                <Text>{comment.text}</Text>
+              </Stack>
+            </Group>
+          ))}
+        </Stack>
+      </ScrollArea>
     </>
   )
 }
