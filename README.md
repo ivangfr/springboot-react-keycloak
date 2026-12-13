@@ -248,6 +248,33 @@ We can manage movies by directly accessing `movies-api` endpoints using the Swag
   ./shutdown-environment.sh
   ```
 
+## Running Tests
+
+The automated tests below do not require `MongoDB` or `Keycloak` to be running.
+
+- **movies-api**
+
+  - Open a terminal and navigate to the `springboot-react-keycloak/movies-api` folder;
+
+  - Run all tests:
+    ```bash
+    ./mvnw clean test
+    ```
+
+- **movies-ui**
+
+  - Open a terminal and navigate to the `springboot-react-keycloak/movies-ui` folder;
+
+  - Run all tests:
+    ```bash
+    npm test
+    ```
+
+  - Run the linter:
+    ```bash
+    npm run lint
+    ```
+
 ## How to upgrade movies-ui dependencies to latest version
 
 - In a terminal, make sure you are in the `springboot-react-keycloak/movies-ui` folder.
