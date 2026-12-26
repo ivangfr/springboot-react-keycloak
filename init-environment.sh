@@ -3,7 +3,7 @@ set -euo pipefail
 
 MONGO_VERSION="8.3.18"
 POSTGRES_VERSION="19.0"
-KEYCLOAK_VERSION="26.8.2"
+KEYCLOAK_VERSION="26.8.4"
 
 source scripts/my-functions.sh
 
