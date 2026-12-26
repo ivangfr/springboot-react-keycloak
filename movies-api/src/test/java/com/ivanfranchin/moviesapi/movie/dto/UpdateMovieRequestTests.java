@@ -1,35 +1,19 @@
-package com.ivanfranchin.moviesapi.movie.model;
+package com.ivanfranchin.moviesapi.movie.dto;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import com.ivanfranchin.moviesapi.movie.dto.CreateMovieRequest;
-import com.ivanfranchin.moviesapi.userextra.dto.UpdateMovieRequest;
+import com.ivanfranchin.moviesapi.movie.model.Movie;
 import org.junit.jupiter.api.Test;
 
-class MovieMappingTest {
+class UpdateMovieRequestTests {
 
   @Test
-  void from_createMovieRequest_mapsFields() {
-    CreateMovieRequest request =
-        new CreateMovieRequest("tt123", "Some Movie", "Director", "2020", "poster");
-
-    Movie movie = Movie.from(request);
-
-    assertThat(movie.getImdbId()).isEqualTo("tt123");
-    assertThat(movie.getTitle()).isEqualTo("Some Movie");
-    assertThat(movie.getDirector()).isEqualTo("Director");
-    assertThat(movie.getYear()).isEqualTo("2020");
-    assertThat(movie.getPoster()).isEqualTo("poster");
-    assertThat(movie.getComments()).isEmpty();
-  }
-
-  @Test
-  void updateFrom_nonNullFields_areApplied() {
+  void update_nonNullFields_areApplied() {
     Movie movie = newMovie();
     UpdateMovieRequest request =
         new UpdateMovieRequest("New Title", "New Director", "2021", "new-poster");
 
-    Movie.updateFrom(request, movie);
+    request.update(movie);
 
     assertThat(movie.getTitle()).isEqualTo("New Title");
     assertThat(movie.getDirector()).isEqualTo("New Director");
@@ -38,11 +22,11 @@ class MovieMappingTest {
   }
 
   @Test
-  void updateFrom_nullFields_areIgnored() {
+  void update_nullFields_areIgnored() {
     Movie movie = newMovie();
     UpdateMovieRequest request = new UpdateMovieRequest(null, "New Director", null, null);
 
-    Movie.updateFrom(request, movie);
+    request.update(movie);
 
     assertThat(movie.getTitle()).isEqualTo("Some Movie");
     assertThat(movie.getDirector()).isEqualTo("New Director");

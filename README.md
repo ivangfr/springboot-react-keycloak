@@ -127,7 +127,7 @@ This script will:
     npm start
     ```
 
-## Applications URLs
+## Application URLs
 
 | Application | URL                                   | Credentials                           |
 |-------------|---------------------------------------|---------------------------------------|

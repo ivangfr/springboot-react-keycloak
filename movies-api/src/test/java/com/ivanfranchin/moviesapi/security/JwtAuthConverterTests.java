@@ -8,7 +8,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.security.authentication.AbstractAuthenticationToken;
 import org.springframework.security.oauth2.jwt.Jwt;
 
-class JwtAuthConverterTest {
+class JwtAuthConverterTests {
 
   private JwtAuthConverter converterWithPrincipalAttribute() {
     JwtAuthConverterProperties properties = new JwtAuthConverterProperties();

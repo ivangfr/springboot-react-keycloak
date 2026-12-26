@@ -1,5 +1,6 @@
 package com.ivanfranchin.moviesapi.movie.dto;
 
+import com.ivanfranchin.moviesapi.movie.model.Movie;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotBlank;
 
@@ -15,4 +16,15 @@ public record CreateMovieRequest(
     @Schema(
             example =
                 "https://m.media-amazon.com/images/M/MV5BN2Y2MTljNjMtMDRlNi00ZWNhLThmMWItYTlmZjYyZDk4NzYxXkEyXkFqcGdeQXVyNjQ2MjQ5NzM@._V1_SX300.jpg")
-        String poster) {}
+        String poster) {
+
+  public Movie toDomain() {
+    Movie movie = new Movie();
+    movie.setImdbId(imdbId);
+    movie.setTitle(title);
+    movie.setDirector(director);
+    movie.setYear(year);
+    movie.setPoster(poster);
+    return movie;
+  }
+}

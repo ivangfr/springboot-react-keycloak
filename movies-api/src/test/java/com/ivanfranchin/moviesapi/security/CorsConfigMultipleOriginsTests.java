@@ -24,7 +24,7 @@ import org.springframework.web.context.WebApplicationContext;
 @Import({SecurityConfig.class, CorsConfig.class})
 @TestPropertySource(
     properties = "app.cors.allowed-origins=http://localhost:3000,http://localhost:4000")
-class CorsConfigMultipleOriginsTest {
+class CorsConfigMultipleOriginsTests {
 
   @Autowired private WebApplicationContext webApplicationContext;
 

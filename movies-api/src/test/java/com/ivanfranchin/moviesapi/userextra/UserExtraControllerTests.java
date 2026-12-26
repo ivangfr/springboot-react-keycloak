@@ -29,7 +29,7 @@ import tools.jackson.databind.json.JsonMapper;
 
 @WebMvcTest(UserExtraController.class)
 @Import(SecurityConfig.class)
-class UserExtraControllerTest {
+class UserExtraControllerTests {
 
   @Autowired MockMvc mockMvc;
 

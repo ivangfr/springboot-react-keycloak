@@ -15,7 +15,7 @@ import org.springframework.validation.BindException;
 import org.springframework.validation.FieldError;
 import org.springframework.web.context.request.ServletWebRequest;
 
-class ErrorAttributesConfigTest {
+class ErrorAttributesConfigTests {
 
   private final ErrorAttributes errorAttributes = new ErrorAttributesConfig().errorAttributes();
 

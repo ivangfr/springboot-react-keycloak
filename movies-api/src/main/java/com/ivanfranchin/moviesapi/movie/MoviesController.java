@@ -5,9 +5,9 @@ import static com.ivanfranchin.moviesapi.config.SwaggerConfig.BEARER_KEY_SECURIT
 import com.ivanfranchin.moviesapi.movie.dto.AddCommentRequest;
 import com.ivanfranchin.moviesapi.movie.dto.CreateMovieRequest;
 import com.ivanfranchin.moviesapi.movie.dto.MovieDto;
+import com.ivanfranchin.moviesapi.movie.dto.UpdateMovieRequest;
 import com.ivanfranchin.moviesapi.movie.mapper.MovieDtoMapper;
 import com.ivanfranchin.moviesapi.movie.model.Movie;
-import com.ivanfranchin.moviesapi.userextra.dto.UpdateMovieRequest;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import jakarta.validation.Valid;
@@ -49,7 +49,7 @@ public class MoviesController {
   @ResponseStatus(HttpStatus.CREATED)
   @PostMapping
   public MovieDto createMovie(@Valid @RequestBody CreateMovieRequest createMovieRequest) {
-    Movie movie = Movie.from(createMovieRequest);
+    Movie movie = createMovieRequest.toDomain();
     movie = movieService.saveMovie(movie);
     return movieMapper.toMovieDto(movie);
   }
@@ -59,17 +59,17 @@ public class MoviesController {
   public MovieDto updateMovie(
       @PathVariable String imdbId, @Valid @RequestBody UpdateMovieRequest updateMovieRequest) {
     Movie movie = movieService.validateAndGetMovie(imdbId);
-    Movie.updateFrom(updateMovieRequest, movie);
+    updateMovieRequest.update(movie);
     movie = movieService.saveMovie(movie);
     return movieMapper.toMovieDto(movie);
   }
 
   @Operation(security = {@SecurityRequirement(name = BEARER_KEY_SECURITY_SCHEME)})
+  @ResponseStatus(HttpStatus.NO_CONTENT)
   @DeleteMapping("/{imdbId}")
-  public MovieDto deleteMovie(@PathVariable String imdbId) {
+  public void deleteMovie(@PathVariable String imdbId) {
     Movie movie = movieService.validateAndGetMovie(imdbId);
     movieService.deleteMovie(movie);
-    return movieMapper.toMovieDto(movie);
   }
 
   @Operation(security = {@SecurityRequirement(name = BEARER_KEY_SECURITY_SCHEME)})
