@@ -1,24 +1,26 @@
 package com.ivanfranchin.moviesapi.movie;
 
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.jwt;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import com.ivanfranchin.moviesapi.movie.dto.AddCommentRequest;
 import com.ivanfranchin.moviesapi.movie.dto.CreateMovieRequest;
+import com.ivanfranchin.moviesapi.movie.dto.UpdateMovieRequest;
 import com.ivanfranchin.moviesapi.movie.exception.MovieNotFoundException;
 import com.ivanfranchin.moviesapi.movie.mapper.MovieDtoMapper;
 import com.ivanfranchin.moviesapi.movie.model.Movie;
 import com.ivanfranchin.moviesapi.security.JwtAuthConverter;
 import com.ivanfranchin.moviesapi.security.SecurityConfig;
 import com.ivanfranchin.moviesapi.userextra.UserExtraService;
-import com.ivanfranchin.moviesapi.userextra.dto.UpdateMovieRequest;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -34,7 +36,7 @@ import tools.jackson.databind.json.JsonMapper;
 
 @WebMvcTest(MoviesController.class)
 @Import({SecurityConfig.class, MovieDtoMapper.class})
-class MoviesControllerTest {
+class MoviesControllerTests {
 
   @Autowired MockMvc mockMvc;
 
@@ -207,14 +209,16 @@ class MoviesControllerTest {
   }
 
   @Test
-  void deleteMovie_asAdmin_returns200() throws Exception {
+  void deleteMovie_asAdmin_returns204() throws Exception {
     Movie movie = newMovie("tt123", "Some Movie");
     when(movieService.validateAndGetMovie("tt123")).thenReturn(movie);
 
     mockMvc
         .perform(delete("/api/movies/tt123").with(admin()))
-        .andExpect(status().isOk())
-        .andExpect(jsonPath("$.imdbId").value("tt123"));
+        .andExpect(status().isNoContent())
+        .andExpect(content().string(""));
+
+    verify(movieService).deleteMovie(movie);
   }
 
   @Test

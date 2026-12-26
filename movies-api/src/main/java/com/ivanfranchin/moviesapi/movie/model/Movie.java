@@ -1,7 +1,5 @@
 package com.ivanfranchin.moviesapi.movie.model;
 
-import com.ivanfranchin.moviesapi.movie.dto.CreateMovieRequest;
-import com.ivanfranchin.moviesapi.userextra.dto.UpdateMovieRequest;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
@@ -27,30 +25,5 @@ public class Movie {
     private String username;
     private String text;
     private Instant timestamp;
-  }
-
-  public static Movie from(CreateMovieRequest createMovieRequest) {
-    Movie movie = new Movie();
-    movie.setImdbId(createMovieRequest.imdbId());
-    movie.setTitle(createMovieRequest.title());
-    movie.setDirector(createMovieRequest.director());
-    movie.setYear(createMovieRequest.year());
-    movie.setPoster(createMovieRequest.poster());
-    return movie;
-  }
-
-  public static void updateFrom(UpdateMovieRequest updateMovieRequest, Movie movie) {
-    if (updateMovieRequest.title() != null) {
-      movie.setTitle(updateMovieRequest.title());
-    }
-    if (updateMovieRequest.director() != null) {
-      movie.setDirector(updateMovieRequest.director());
-    }
-    if (updateMovieRequest.year() != null) {
-      movie.setYear(updateMovieRequest.year());
-    }
-    if (updateMovieRequest.poster() != null) {
-      movie.setPoster(updateMovieRequest.poster());
-    }
   }
 }
